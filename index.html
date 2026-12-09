@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velmora University & Project Substratum — Official Admission & Verification Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Contour & Ambient Background -->
+  <div class="ambient-bg">
+    <svg class="contour-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path d="M-100,220 C240,140 420,380 760,260 C1080,150 1240,340 1560,210" />
+      <path d="M-100,250 C250,170 430,410 770,290 C1090,180 1250,370 1560,240" />
+      <path d="M-100,280 C260,200 440,440 780,320 C1100,210 1260,400 1560,270" />
+      <path d="M-100,620 C280,740 520,510 860,640 C1160,750 1320,560 1560,680" />
+      <path d="M-100,655 C290,775 530,545 870,675 C1170,785 1330,595 1560,715" />
+      <path d="M-100,690 C300,810 540,580 880,710 C1180,820 1340,630 1560,750" />
+    </svg>
+    <div class="univ-glow-left"></div>
+    <div class="univ-glow-right"></div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="top-navbar">
+    <div class="nav-brand">
+      <div class="nav-logo-circle">✦</div>
+      <div>
+        <div class="nav-title">VELMORA UNIVERSITY</div>
+        <div class="nav-sub">PROJECT SUBSTRATUM</div>
+      </div>
+    </div>
+
+    <!-- Hidden Admin Key Icon (Top Right) -->
+    <button id="adminKeyBtn" class="admin-key-btn" title="Staff Access" aria-label="Staff Access">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="7.5" cy="15.5" r="5.5"/>
+        <path d="m21 2-9.6 9.6"/>
+        <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ==================== VIEW 1: PLAYER SEARCH PORTAL ==================== -->
+  <main id="playerView" class="view-section active">
+    <div class="portal-container">
+      <div class="emblem-header">
+        <div class="star-eight">✦</div>
+        <div class="portal-pill">OFFICIAL ADMISSION & VERIFICATION PORTAL</div>
+        <h1 class="hero-main-title">VELMORA<br/>UNIVERSITY</h1>
+        <div class="substratum-divider">• SUB • STRA • TUM •</div>
+        <p class="hero-quote">“เบื้องหลังประตูบานนี้คือโลกแห่งความมั่งคั่ง อำนาจ และความลับที่สงวนไว้เฉพาะผู้ถูกเลือก”</p>
+      </div>
+
+      <!-- Keyhole Search Box Card -->
+      <div class="search-card-box">
+        <div class="keyhole-icon-wrap">
+          <div class="keyhole-circle">
+            <span>$</span>
+          </div>
+          <div class="keyhole-base"></div>
+        </div>
+
+        <h2 class="search-card-heading">WHO IS THAT? / คือใครอ่ะ?</h2>
+        <p class="search-card-desc">กรอกชื่อตัวละคร <strong>(IC Name)</strong> หรือชื่อ <strong>Discord</strong> เพื่อตรวจสอบผลการคัดเลือก</p>
+
+        <form id="searchForm" class="search-form-horizontal" autocomplete="off">
+          <div class="search-input-wrap">
+            <svg class="search-glass" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="พิมพ์ชื่อ IC หรือ Discord ของคุณ..."
+              required
+            />
+          </div>
+          <button type="submit" class="search-submit-btn">ตรวจสอบรายชื่อ</button>
+        </form>
+        <p id="searchErrorMsg" class="search-error hidden"></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: RESULT & DOOR ANIMATION / LETTER ==================== -->
+  <section id="resultView" class="view-section">
+    <div class="result-topbar">
+      <button id="backToSearchBtn" class="ghost-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>กลับหน้าค้นหา</span>
+      </button>
+      <div id="resultTopTag" class="result-status-pill">VERIFICATION COMPLETE</div>
+    </div>
+
+    <div id="resultStage" class="result-stage">
+      <!-- Dynamic Content Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: ADMIN LOGIN MODAL ==================== -->
+  <div id="adminLoginModal" class="modal-overlay hidden">
+    <div class="modal-card login-modal">
+      <button id="closeLoginModal" class="modal-close">&times;</button>
+      <div class="modal-icon">✦</div>
+      <h2 class="modal-title">RESTRICTED ACCESS</h2>
+      <p class="modal-desc">กรุณาระบุรหัสผ่านสำหรับผู้ดูแลระบบ</p>
+      <form id="adminLoginForm">
+        <input type="password" id="adminPasswordInput" placeholder="Password" required />
+        <p id="loginErrorMsg" class="login-error hidden">รหัสผ่านไม่ถูกต้อง</p>
+        <button type="submit" class="primary-btn full-width">เข้าสู่ระบบจัดการ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
+  <section id="adminView" class="view-section">
+    <header class="admin-header">
+      <div>
+        <div class="admin-badge">VELMORA UNIVERSITY // SUBSTRATUM CONTROL</div>
+        <h2 class="admin-title">ระบบจัดการรายชื่อประชากร (100 คน) & ประกาศผล</h2>
+      </div>
+      <div class="admin-header-actions">
+        <button id="exitAdminBtn" class="ghost-btn">กลับหน้าผู้เล่น</button>
+      </div>
+    </header>
+
+    <!-- Quota Summary Grid (100 Population) -->
+    <div class="quota-grid">
+      <div class="quota-card" style="--accent: #a855f7;">
+        <div class="quota-head">
+          <span>1. ฝั่งนักศึกษา (3 คณะ)</span>
+          <strong id="qStudent">0 / 42</strong>
+        </div>
+        <div class="quota-bar"><div id="barStudent" class="quota-fill" style="width:0%"></div></div>
+        <div class="quota-sub" id="qFacultyDetail">บริหาร(แดง): 0/14 • นวัตกรรม(น้ำเงิน): 0/14 • ศิลปะ(เหลือง): 0/14</div>
+      </div>
+
+      <div class="quota-card" style="--accent: #10b981;">
+        <div class="quota-head">
+          <span>2. บุคลากรเบื้องหน้า</span>
+          <strong id="qStaff">0 / 12</strong>
+        </div>
+        <div class="quota-bar"><div id="barStaff" class="quota-fill" style="width:0%"></div></div>
+        <div class="quota-sub" id="qStaffDetail">อาจารย์: 0/6 • แพทย์: 0/2 • รปภ.: 0/4</div>
+      </div>
+
+      <div class="quota-card" style="--accent: #dc2626;">
+        <div class="quota-head">
+          <span>3. Project Substratum (ใต้ดิน)</span>
+          <strong id="qSubstratum">0 / 41</strong>
+        </div>
+        <div class="quota-bar"><div id="barSubstratum" class="quota-fill" style="width:0%"></div></div>
+        <div class="quota-sub" id="qSubDetail">ผู้คุมกฎ: 0/6 • หมอเถื่อน: 0/2 • ทาส: 0/33 (จับมา 20/กำเนิด 13)</div>
+      </div>
+
+      <div class="quota-card" style="--accent: #38bdf8;">
+        <div class="quota-head">
+          <span>4. ฝั่งสืบสวนสอบสวน</span>
+          <strong id="qSpy">0 / 5</strong>
+        </div>
+        <div class="quota-bar"><div id="barSpy" class="quota-fill" style="width:0%"></div></div>
+        <div class="quota-sub" id="qTotalDetail">ยอดรวมผู้ผ่านทั้งหมด: 0 / 100 คน</div>
+      </div>
+    </div>
+
+    <!-- Add Single / Google Sheets Import Panel -->
+    <div class="admin-panels">
+      <!-- Single Entry Form -->
+      <div class="panel-box">
+        <h3 class="panel-heading">+ เพิ่ม / แก้ไขรายชื่อรายบุคคล</h3>
+        <form id="singleAddForm" class="single-form">
+          <input type="hidden" id="editId" />
+          <div class="form-row">
+            <div class="field">
+              <label>ชื่อตัวละคร (IC Name) *</label>
+              <input type="text" id="fIcName" placeholder="เช่น Julian Vance" required />
+            </div>
+            <div class="field">
+              <label>ชื่อ Discord *</label>
+              <input type="text" id="fDiscord" placeholder="เช่น julian#0001 หรือ @julian" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>บทบาทหลัก / บทบาทย่อย *</label>
+              <select id="fRole" required>
+                <optgroup label="1. ฝั่งนักศึกษา (42 คน)">
+                  <option value="นักศึกษาชนชั้นสูง (Elite Student)">นักศึกษาชนชั้นสูง (Elite Student)</option>
+                  <option value="นักศึกษาอัจฉริยะ (Prodigy / Talent)">นักศึกษาอัจฉริยะ (Prodigy / Talent)</option>
+                  <option value="นักศึกษาผู้ติดตาม (Attendant)">นักศึกษาผู้ติดตาม (Attendant)</option>
+                </optgroup>
+                <optgroup label="2. ฝั่งบุคลากรเบื้องหน้า (12 คน)">
+                  <option value="อาจารย์ / คณาจารย์ (Professor)">อาจารย์ / คณาจารย์ (Professor)</option>
+                  <option value="แพทย์ประจำห้องพยาบาล (School Doctor)">แพทย์ประจำห้องพยาบาล (School Doctor)</option>
+                  <option value="เจ้าหน้าที่รักษาความปลอดภัย (Security Guard)">เจ้าหน้าที่รักษาความปลอดภัย (Security Guard)</option>
+                </optgroup>
+                <optgroup label="3. ฝั่งเบื้องหลังมืดมน & ใต้ดิน (41 คน)">
+                  <option value="ผู้คุมกฎทาส (Enforcer)">ผู้คุมกฎทาส (Enforcer)</option>
+                  <option value="หมอเถื่อนใต้ดิน (Underground Surgeon)">หมอเถื่อนใต้ดิน (Underground Surgeon)</option>
+                  <option value="เหยื่อลักพาตัว / ทาสจับมา (Captive)">เหยื่อลักพาตัว / ทาสจับมา (Captive)</option>
+                  <option value="ทาสใต้ดินแต่กำเนิด (Born Slave)">ทาสใต้ดินแต่กำเนิด (Born Slave)</option>
+                </optgroup>
+                <optgroup label="4. ฝั่งสืบสวนสอบสวน (5 คน)">
+                  <option value="นักข่าวสืบสวน / สายลับ (Undercover Spy)">นักข่าวสืบสวน / สายลับ (Undercover Spy)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>คณะ / สังกัด (เฉพาะนักศึกษาและอาจารย์)</label>
+              <select id="fFaculty">
+                <option value="-">- ไม่ระบุ / ไม่สังกัดคณะ -</option>
+                <option value="คณะการบริหารและยุทธศาสตร์โลก">คณะการบริหารและยุทธศาสตร์โลก (สีแดง)</option>
+                <option value="คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง">คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง (สีน้ำเงิน)</option>
+                <option value="คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง">คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง (สีเหลือง)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>สถานะการคัดเลือก *</label>
+              <select id="fStatus">
+                <option value="รอสัม">รอสัมภาษณ์ (ไปสัมภาษณ์มาก่อน)</option>
+                <option value="ผ่านสัม">สัมภาษณ์ผ่านแล้ว (รับจดหมาย/ตั๋ว)</option>
+                <option value="รอตรวจ">รอตรวจสอบเอกสาร</option>
+                <option value="ไม่ผ่าน">ไม่ผ่านการคัดเลือก</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>รหัสประจำตัว / หมายเหตุเพิ่มเติม</label>
+              <input type="text" id="fNote" placeholder="เช่น รหัส S-04 หรือเหตุผลไม่ผ่าน" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn" id="saveSingleBtn">บันทึกข้อมูล</button>
+            <button type="button" class="ghost-btn hidden" id="cancelEditBtn">ยกเลิกการแก้ไข</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Google Sheets Import Box -->
+      <div class="panel-box">
+        <h3 class="panel-heading">นำเข้ารายชื่อจาก Google Sheets (.CSV / .TSV / Copy-Paste)</h3>
+        <p class="panel-hint">
+          รองรับคอลัมน์เรียงตามลำดับ: <code>ชื่อ IC | Discord | บทบาท | คณะ (ถ้ามี) | สถานะ (ผ่านสัม/รอสัม/ไม่ผ่าน/รอตรวจ) | หมายเหตุ</code>
+        </p>
+
+        <div class="file-upload-row">
+          <label class="file-drop-label" for="sheetFileInput">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>เลือกไฟล์ .CSV หรือ .TSV จากเครื่อง</span>
+          </label>
+          <input type="file" id="sheetFileInput" accept=".csv,.tsv,.txt" hidden />
+          <button type="button" id="downloadTemplateBtn" class="ghost-btn small">โหลดไฟล์ตัวอย่าง CSV</button>
+        </div>
+
+        <textarea
+          id="pasteSheetInput"
+          rows="4"
+          placeholder="หรือก๊อปปี้แถวจาก Google Sheets แล้วกด Ctrl+V วางที่นี่โดยตรง..."
+        ></textarea>
+
+        <div class="form-actions">
+          <button type="button" id="importPasteBtn" class="primary-btn">นำเข้าข้อมูลที่วาง</button>
+          <button type="button" id="exportCsvBtn" class="ghost-btn">ส่งออกข้อมูลทั้งหมด (.CSV)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roster Management Table & Bulk Controls -->
+    <div class="roster-section">
+      <div class="roster-toolbar">
+        <div class="roster-filters">
+          <input type="text" id="adminFilterSearch" placeholder="ค้นหาในตาราง (ชื่อ IC / Discord / บทบาท)..." />
+          <select id="adminFilterStatus">
+            <option value="ALL">ทุกสถานะ</option>
+            <option value="ผ่านสัม">ผ่านสัมภาษณ์แล้ว</option>
+            <option value="รอสัม">รอสัมภาษณ์</option>
+            <option value="รอตรวจ">รอตรวจสอบ</option>
+            <option value="ไม่ผ่าน">ไม่ผ่านสอบ</option>
+          </select>
+        </div>
+
+        <!-- Bulk Actions Bar -->
+        <div class="bulk-actions">
+          <span class="selected-count">เลือกอยู่ <strong id="selectedCount">0</strong> รายการ</span>
+          <select id="bulkStatusSelect">
+            <option value="ผ่านสัม">เปลี่ยนเป็น: ผ่านสัมภาษณ์</option>
+            <option value="รอสัม">เปลี่ยนเป็น: รอสัมภาษณ์</option>
+            <option value="รอตรวจ">เปลี่ยนเป็น: รอตรวจสอบ</option>
+            <option value="ไม่ผ่าน">เปลี่ยนเป็น: ไม่ผ่านสอบ</option>
+          </select>
+          <button type="button" id="applyBulkStatusBtn" class="primary-btn small">อัปเดตที่เลือก</button>
+          <button type="button" id="deleteSelectedBtn" class="danger-btn small">ลบที่เลือก</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th style="width: 36px;"><input type="checkbox" id="selectAllCheckbox" /></th>
+              <th>ชื่อ IC</th>
+              <th>Discord</th>
+              <th>บทบาท</th>
+              <th>คณะ / สังกัด</th>
+              <th>สถานะ (เปลี่ยนทันที)</th>
+              <th>หมายเหตุ / รหัส</th>
+              <th style="width: 135px;">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="rosterTableBody">
+            <!-- Rows injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toastNotice" class="toast-notice hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
