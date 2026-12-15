@@ -3,338 +3,594 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velmora University & Project Substratum — Official Admission & Verification Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <link rel="stylesheet" href="style.css" />
+  <title>VELMORA UNIVERSITY / PROJECT SUBSTRATUM — Official Admission &amp; Verification Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Sriracha&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Contour & Ambient Background -->
-  <div class="ambient-bg">
-    <svg class="contour-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
-      <path d="M-100,220 C240,140 420,380 760,260 C1080,150 1240,340 1560,210" />
-      <path d="M-100,250 C250,170 430,410 770,290 C1090,180 1250,370 1560,240" />
-      <path d="M-100,280 C260,200 440,440 780,320 C1100,210 1260,400 1560,270" />
-      <path d="M-100,620 C280,740 520,510 860,640 C1160,750 1320,560 1560,680" />
-      <path d="M-100,655 C290,775 530,545 870,675 C1170,785 1330,595 1560,715" />
-      <path d="M-100,690 C300,810 540,580 880,710 C1180,820 1340,630 1560,750" />
+<body class="relative selection:bg-amber-500/30 selection:text-amber-100">
+  <!-- Film Grain Overlay -->
+  <div class="film-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Topographic Background SVG (subtle global backdrop) -->
+  <div class="fixed inset-0 pointer-events-none opacity-15 z-0 overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-120 210 C 180 120, 410 340, 740 210 C 1020 100, 1250 280, 1560 170" stroke="#d4af37" stroke-width="1" />
+      <path d="M-120 232 C 190 145, 420 365, 745 234 C 1030 124, 1260 302, 1560 192" stroke="#9ca3af" stroke-width="0.8" />
+      <path d="M-120 254 C 200 170, 430 390, 750 258 C 1040 148, 1270 324, 1560 214" stroke="#d4af37" stroke-width="0.7" />
+      <path d="M-120 640 C 210 560, 480 770, 810 650 C 1090 548, 1300 720, 1560 610" stroke="#9ca3af" stroke-width="0.8" />
+      <path d="M-120 662 C 220 584, 490 794, 815 674 C 1095 572, 1305 744, 1560 634" stroke="#d4af37" stroke-width="0.9" />
     </svg>
-    <div class="univ-glow-left"></div>
-    <div class="univ-glow-right"></div>
   </div>
 
-  <!-- Top Header Bar -->
-  <header class="top-navbar">
-    <div class="nav-brand">
-      <div class="nav-logo-circle">✦</div>
-      <div>
-        <div class="nav-title">VELMORA UNIVERSITY</div>
-        <div class="nav-sub">PROJECT SUBSTRATUM</div>
+  <!-- Top Bar (Velmora Purple-Green Theme + Hidden Admin Key Icon) -->
+  <header class="relative z-30 border-b border-amber-500/25 bg-gradient-to-r from-[#1d0b33]/90 via-[#131926]/90 to-[#0c3125]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-sm border border-amber-400/50 bg-[#1a0b2e] flex items-center justify-center shadow-inner">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.2 8.2L21 6L15.8 11.2L23 12L15.8 12.8L21 18L14.2 15.8L12 23L9.8 15.8L3 18L8.2 12.8L1 12L8.2 11.2L3 6L9.8 8.2Z"/>
+          </svg>
+        </div>
+        <span class="font-serif-display text-xs sm:text-sm tracking-[0.22em] text-amber-200/90 uppercase">
+          Velmora University
+        </span>
       </div>
+      <!-- Small Key Icon at Top Right for Staff / Admin Access -->
+      <button
+        id="openAdminModalBtn"
+        type="button"
+        title="Staff Access"
+        aria-label="Staff Access"
+        class="p-2 rounded-full text-amber-200/50 hover:text-amber-300 hover:bg-white/5 transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7.5" cy="15.5" r="5.5"></circle>
+          <path d="m21 2-9.6 9.6"></path>
+          <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+        </svg>
+      </button>
     </div>
-
-    <!-- Hidden Admin Key Icon (Top Right) -->
-    <button id="adminKeyBtn" class="admin-key-btn" title="Staff Access" aria-label="Staff Access">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="7.5" cy="15.5" r="5.5"/>
-        <path d="m21 2-9.6 9.6"/>
-        <path d="m15.5 7.5 3 3L22 7l-3-3"/>
-      </svg>
-    </button>
   </header>
 
-  <!-- ==================== VIEW 1: PLAYER SEARCH PORTAL ==================== -->
-  <main id="playerView" class="view-section active">
-    <div class="portal-container">
-      <div class="emblem-header">
-        <div class="star-eight">✦</div>
-        <div class="portal-pill">OFFICIAL ADMISSION & VERIFICATION PORTAL</div>
-        <h1 class="hero-main-title">VELMORA<br/>UNIVERSITY</h1>
-        <div class="substratum-divider">• SUB • STRA • TUM •</div>
-        <p class="hero-quote">“เบื้องหลังประตูบานนี้คือโลกแห่งความมั่งคั่ง อำนาจ และความลับที่สงวนไว้เฉพาะผู้ถูกเลือก”</p>
-      </div>
+  <!-- ==================== PLAYER VIEW ==================== -->
+  <main id="playerView" class="relative z-20 max-w-5xl mx-auto px-4 pt-6 pb-16">
+    <!-- Hero Header with Serpent & Topographic Logo -->
+    <section class="text-center relative mb-8">
+      <!-- Topographic Contour + Circular Serpent Emblem -->
+      <div class="relative mx-auto max-w-2xl flex flex-col items-center">
+        <!-- Gold & Grey Topographic Lines behind Circular Logo -->
+        <svg class="absolute top-2 left-1/2 -translate-x-1/2 w-full max-w-xl h-48 pointer-events-none select-none opacity-60" viewBox="0 0 600 240" fill="none">
+          <path d="M10 118 C110 42, 185 188, 300 120 C415 52, 485 170, 590 95" stroke="#d4af37" stroke-width="1.1"/>
+          <path d="M10 128 C115 52, 190 198, 300 130 C410 62, 485 180, 590 105" stroke="#9ca3af" stroke-width="0.9"/>
+          <path d="M10 138 C120 62, 195 208, 300 140 C405 72, 485 190, 590 115" stroke="#d4af37" stroke-width="0.9"/>
+          <path d="M10 148 C125 72, 200 218, 300 150 C400 82, 485 200, 590 125" stroke="#6b7280" stroke-width="0.8"/>
+          <path d="M10 158 C130 82, 205 228, 300 160 C395 92, 485 210, 590 135" stroke="#d4af37" stroke-width="0.7"/>
+        </svg>
 
-      <!-- Keyhole Search Box Card -->
-      <div class="search-card-box">
-        <div class="keyhole-icon-wrap">
-          <div class="keyhole-circle">
-            <span>$</span>
-          </div>
-          <div class="keyhole-base"></div>
+        <!-- Circular Logo Frame (Thin Gold Border + Subtle Purple Glow) -->
+        <div class="relative z-10 w-44 h-44 sm:w-48 sm:h-48 rounded-full border-[1.5px] border-amber-400/85 bg-gradient-to-b from-[#1e1033] via-[#130a22] to-[#0a0612] flex items-center justify-center overflow-hidden shadow-[0_0_0_6px_rgba(212,175,55,0.08),0_0_65px_8px_rgba(110,40,200,0.42),inset_0_0_28px_rgba(0,0,0,0.65)] mb-4">
+          <svg class="w-40 h-40 sm:w-44 sm:h-44 pointer-events-none select-none" viewBox="0 0 220 220" fill="none">
+            <!-- Inner Topographic Rings -->
+            <path d="M10 110 C60 75, 110 145, 210 105" stroke="#d4af37" stroke-opacity="0.35" stroke-width="0.9"/>
+            <path d="M10 124 C65 88, 115 158, 210 118" stroke="#9ca3af" stroke-opacity="0.28" stroke-width="0.8"/>
+            <!-- 8-Pointed Starburst above Serpent -->
+            <path d="M132 18 L135.5 31.5 L146 23 L138.5 34.5 L152 37 L138.5 39.5 L146 51 L135.5 42.5 L132 56 L128.5 42.5 L118 51 L125.5 39.5 L112 37 L125.5 34.5 L118 23 L128.5 31.5 Z" fill="#f3ece0" stroke="#d4af37" stroke-width="0.7"/>
+            <!-- Coiled Serpent Silhouette -->
+            <g transform="translate(46, 22)">
+              <path d="M52 24 C36 22, 30 14, 38 10 C48 6, 62 12, 62 18 C62 24, 54 27, 50 32 C44 40, 62 46, 76 42 C96 36, 102 58, 86 72 C70 86, 40 76, 36 96 C32 116, 68 122, 92 112 C112 104, 118 134, 96 146 C72 158, 42 152, 38 172 C35 186, 60 198, 92 204" stroke="#09090d" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <path d="M52 24 C36 22, 30 14, 38 10 C48 6, 62 12, 62 18 C62 24, 54 27, 50 32 C44 40, 62 46, 76 42 C96 36, 102 58, 86 72 C70 86, 40 76, 36 96 C32 116, 68 122, 92 112 C112 104, 118 134, 96 146 C72 158, 42 152, 38 172 C35 186, 60 198, 92 204" stroke="#d1d5db" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 3" fill="none"/>
+              <path d="M52 24 C36 22, 30 14, 38 10 C48 6, 62 12, 62 18" stroke="#d4af37" stroke-width="1.4" fill="none"/>
+              <circle cx="43" cy="14" r="2" fill="#d4af37"/>
+            </g>
+          </svg>
         </div>
 
-        <h2 class="search-card-heading">WHO IS THAT? / คือใครอ่ะ?</h2>
-        <p class="search-card-desc">กรอกชื่อตัวละคร <strong>(IC Name)</strong> หรือชื่อ <strong>Discord</strong> เพื่อตรวจสอบผลการคัดเลือก</p>
+        <!-- Official Badge -->
+        <div class="-mt-4 mb-3 inline-flex items-center gap-2 px-4 py-1 rounded-full border border-emerald-400/40 bg-[#0d2d22]/80 text-[11px] sm:text-xs font-tech tracking-[0.24em] text-emerald-200 uppercase shadow-lg">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          OFFICIAL ADMISSION &amp; VERIFICATION PORTAL
+        </div>
 
-        <form id="searchForm" class="search-form-horizontal" autocomplete="off">
-          <div class="search-input-wrap">
-            <svg class="search-glass" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="พิมพ์ชื่อ IC หรือ Discord ของคุณ..."
-              required
-            />
+        <!-- Main Heading: VELMORA UNIVERSITY -->
+        <h1 class="font-serif-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-[0.16em] text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-200 to-amber-500 drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+          VELMORA UNIVERSITY
+        </h1>
+
+        <!-- • SUB • STRA • TUM • (matching Substratum.jpg) -->
+        <div class="substratum-title-wrap my-1.5">
+          <div class="substratum-strike-line"></div>
+          <div class="substratum-text text-xl sm:text-3xl md:text-4xl flex items-center flex-wrap justify-center">
+            <span class="substratum-dot"></span>
+            <span>SUB</span>
+            <span class="substratum-dot"></span>
+            <span>STRA</span>
+            <span class="substratum-dot"></span>
+            <span>TUM</span>
+            <span class="substratum-dot"></span>
           </div>
-          <button type="submit" class="search-submit-btn">ตรวจสอบรายชื่อ</button>
-        </form>
-        <p id="searchErrorMsg" class="search-error hidden"></p>
+        </div>
+
+        <!-- Tagline -->
+        <p class="mt-2 max-w-xl text-sm sm:text-base text-purple-100/80 font-light tracking-wide leading-relaxed">
+          ประตูสู่เกียรติยศแห่งเกาะเวลโมรา — กรอกรายชื่อเพื่อตรวจสอบสถานะการรับรองและเปิดเอกสารประจำตัวของคุณ
+        </p>
       </div>
-    </div>
+    </section>
+
+    <!-- Keyhole Search Box (matching ใบตัวละคร.png) -->
+    <section id="searchSection" class="max-w-2xl mx-auto">
+      <div class="halftone-matrix-bg relative border border-amber-500/40 rounded-tl-sm rounded-tr-2xl rounded-bl-2xl rounded-br-sm p-5 sm:p-8 shadow-[0_28px_65px_rgba(0,0,0,0.8)] overflow-hidden">
+        <!-- Top soft spotlight glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-28 bg-white/10 blur-2xl pointer-events-none"></div>
+
+        <!-- Pop-Art Collage Stickers (white-bordered) -->
+        <!-- Blue Halftone Star (top-left) -->
+        <svg class="sticker-badge absolute top-4 left-4 sm:top-6 sm:left-8 w-12 h-12 sm:w-14 sm:h-14 pointer-events-none" viewBox="0 0 64 64">
+          <polygon points="32,4 40,22 60,24 45,37 49,57 32,47 15,57 19,37 4,24 24,22" fill="#2563eb" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Black Starburst with Purple $ (top-right) -->
+        <div class="sticker-badge absolute top-3 right-3 sm:top-5 sm:right-7 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 100 100">
+            <polygon points="50,2 58,28 82,12 68,36 96,38 72,52 94,72 66,68 74,94 52,74 36,96 38,68 10,76 28,54 4,40 32,38 18,14 42,28" fill="#09090b" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="50" y="61" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="32" fill="#c084fc" stroke="#ffffff" stroke-width="1">$</text>
+          </svg>
+        </div>
+
+        <!-- Pink Musical Note (mid-right) -->
+        <svg class="sticker-badge absolute top-44 right-4 sm:right-10 w-10 h-10 sm:w-12 sm:h-12 pointer-events-none" viewBox="0 0 64 64">
+          <path d="M22 46 V16 L50 10 V40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 46 V16 L50 10 V40" fill="none" stroke="#ec4899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="48" r="7" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="44" cy="42" r="7" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+
+        <!-- White Halftone Megaphone (bottom-left) -->
+        <svg class="sticker-badge absolute bottom-20 left-1 sm:left-3 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none -rotate-12" viewBox="0 0 80 80">
+          <path d="M12 34 L54 14 L58 54 L16 44 Z" fill="#e5e7eb" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M22 45 L28 62 L38 60 L32 47" fill="#d1d5db" stroke="#ffffff" stroke-width="2.5"/>
+          <ellipse cx="56" cy="34" rx="5" ry="20" fill="#9ca3af" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Green Heart (bottom-left) -->
+        <svg class="sticker-badge absolute bottom-6 left-10 sm:left-16 w-9 h-9 sm:w-11 sm:h-11 pointer-events-none" viewBox="0 0 64 64">
+          <path d="M32 54 C32 54 8 38 8 22 C8 14 14 8 22 8 C27 8 30 11 32 14 C34 11 37 8 42 8 C50 8 56 14 56 22 C56 38 32 54 32 54 Z" fill="#10b981" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+
+        <!-- White Halftone Thumbs-Up Hand (bottom-right) -->
+        <svg class="sticker-badge absolute bottom-2 right-2 sm:right-5 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none" viewBox="0 0 80 80">
+          <path d="M26 36 L38 14 C40 10 46 11 46 16 L43 32 L62 32 C66 32 68 36 66 40 L61 58 C60 62 56 64 52 64 L26 64 Z" fill="#e5e7eb" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="14" y="36" width="12" height="28" rx="2" fill="#d1d5db" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Central Keyhole Looking Into Blurred Sunlit Green Campus -->
+        <div class="relative z-10 pt-2 pb-4">
+          <div class="keyhole-outer">
+            <div class="keyhole-frame">
+              <div class="keyhole-inner">
+                <div class="campus-blur-scene"></div>
+                <div class="campus-pillar-left"></div>
+                <div class="campus-pillar-right"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-amber-100/15"></div>
+              </div>
+            </div>
+
+            <!-- Speech Bubbles overlapping lower keyhole -->
+            <div class="absolute left-1/2 -translate-x-1/2 bottom-16 sm:bottom-20 w-[265px] sm:w-[320px] space-y-2.5 z-20">
+              <div class="speech-bubble-white px-4 py-1.5 text-center font-brush text-base sm:text-xl tracking-wide">
+                WHO IS THAT? / คือใครอ่ะ?
+              </div>
+              <div class="speech-bubble-mustard px-4 py-1.5 text-center font-brush text-sm sm:text-lg tracking-wide ml-4">
+                นั่นคือ! / THAT IS!..
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar: Horizontal IC / Discord Name Input + Verify Button -->
+        <form id="playerSearchForm" class="relative z-20 mt-2 max-w-xl mx-auto">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="playerSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="กรอกชื่อ IC (IC Name) หรือชื่อ Discord"
+              class="flex-1 px-4 py-3 bg-[#0c0a12]/90 border border-amber-400/45 rounded-tl-sm rounded-tr-lg rounded-bl-lg rounded-br-sm text-amber-50 placeholder-gray-400/80 text-sm sm:text-base focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25 transition"
+            />
+            <button
+              type="submit"
+              class="editorial-btn px-6 py-3 bg-gradient-to-r from-[#4b1d78] via-[#2f3b52] to-[#125e43] text-amber-100 font-medium text-sm sm:text-base tracking-wide whitespace-nowrap cursor-pointer"
+            >
+              ตรวจสอบรายชื่อ
+            </button>
+          </div>
+          <p id="searchErrorMsg" class="hidden mt-3 text-center text-sm text-rose-300 bg-rose-950/60 border border-rose-500/35 py-2 px-3 rounded">
+            ไม่พบรายชื่อที่ตรงกับข้อมูลในระบบ กรุณาตรวจสอบตัวสะกดชื่อ IC หรือชื่อ Discord อีกครั้ง
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Player Result Container (Dynamically rendered based on exact match & status) -->
+    <section id="playerResultSection" class="hidden max-w-3xl mx-auto mt-8"></section>
   </main>
 
-  <!-- ==================== VIEW 2: RESULT & DOOR ANIMATION / LETTER ==================== -->
-  <section id="resultView" class="view-section">
-    <div class="result-topbar">
-      <button id="backToSearchBtn" class="ghost-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-        <span>กลับหน้าค้นหา</span>
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="editorial-card w-full max-w-sm p-6 relative">
+      <button id="closeAdminLoginBtn" type="button" class="absolute top-3.5 right-3.5 text-gray-400 hover:text-amber-200 p-1">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <div id="resultTopTag" class="result-status-pill">VERIFICATION COMPLETE</div>
-    </div>
-
-    <div id="resultStage" class="result-stage">
-      <!-- Dynamic Content Injected by JS -->
-    </div>
-  </section>
-
-  <!-- ==================== VIEW 3: ADMIN LOGIN MODAL ==================== -->
-  <div id="adminLoginModal" class="modal-overlay hidden">
-    <div class="modal-card login-modal">
-      <button id="closeLoginModal" class="modal-close">&times;</button>
-      <div class="modal-icon">✦</div>
-      <h2 class="modal-title">RESTRICTED ACCESS</h2>
-      <p class="modal-desc">กรุณาระบุรหัสผ่านสำหรับผู้ดูแลระบบ</p>
-      <form id="adminLoginForm">
-        <input type="password" id="adminPasswordInput" placeholder="Password" required />
-        <p id="loginErrorMsg" class="login-error hidden">รหัสผ่านไม่ถูกต้อง</p>
-        <button type="submit" class="primary-btn full-width">เข้าสู่ระบบจัดการ</button>
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-8 h-8 rounded bg-purple-950 border border-amber-500/40 flex items-center justify-center text-amber-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2 class="font-serif-display text-lg tracking-wider text-amber-200">STAFF ACCESS</h2>
+      </div>
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs uppercase tracking-widest text-gray-300 mb-1.5">Passcode</label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 bg-[#0b0712] border border-amber-500/40 rounded text-amber-50 focus:outline-none focus:border-amber-300"
+          />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs text-rose-300">รหัสผ่านไม่ถูกต้อง</p>
+        <button type="submit" class="editorial-btn w-full py-2.5 bg-gradient-to-r from-[#4b1d78] to-[#125e43] text-amber-100 font-medium text-sm">
+          เข้าสู่ระบบผู้ดูแล
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
-  <section id="adminView" class="view-section">
-    <header class="admin-header">
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <section id="adminDashboard" class="hidden relative z-20 max-w-7xl mx-auto px-4 pt-6 pb-20">
+    <!-- Admin Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
-        <div class="admin-badge">VELMORA UNIVERSITY // SUBSTRATUM CONTROL</div>
-        <h2 class="admin-title">ระบบจัดการรายชื่อประชากร (100 คน) & ประกาศผล</h2>
+        <div class="text-xs font-tech tracking-[0.22em] text-emerald-300 uppercase">VELMORA DIRECTORATE / BACKOFFICE</div>
+        <h2 class="font-serif-display text-2xl sm:text-3xl text-amber-100 mt-0.5">ระบบจัดการประชากรและสถานะ (100 Quota)</h2>
       </div>
-      <div class="admin-header-actions">
-        <button id="exitAdminBtn" class="ghost-btn">กลับหน้าผู้เล่น</button>
-      </div>
-    </header>
-
-    <!-- Quota Summary Grid (100 Population) -->
-    <div class="quota-grid">
-      <div class="quota-card" style="--accent: #a855f7;">
-        <div class="quota-head">
-          <span>1. ฝั่งนักศึกษา (3 คณะ)</span>
-          <strong id="qStudent">0 / 42</strong>
-        </div>
-        <div class="quota-bar"><div id="barStudent" class="quota-fill" style="width:0%"></div></div>
-        <div class="quota-sub" id="qFacultyDetail">บริหาร(แดง): 0/14 • นวัตกรรม(น้ำเงิน): 0/14 • ศิลปะ(เหลือง): 0/14</div>
-      </div>
-
-      <div class="quota-card" style="--accent: #10b981;">
-        <div class="quota-head">
-          <span>2. บุคลากรเบื้องหน้า</span>
-          <strong id="qStaff">0 / 12</strong>
-        </div>
-        <div class="quota-bar"><div id="barStaff" class="quota-fill" style="width:0%"></div></div>
-        <div class="quota-sub" id="qStaffDetail">อาจารย์: 0/6 • แพทย์: 0/2 • รปภ.: 0/4</div>
-      </div>
-
-      <div class="quota-card" style="--accent: #dc2626;">
-        <div class="quota-head">
-          <span>3. Project Substratum (ใต้ดิน)</span>
-          <strong id="qSubstratum">0 / 41</strong>
-        </div>
-        <div class="quota-bar"><div id="barSubstratum" class="quota-fill" style="width:0%"></div></div>
-        <div class="quota-sub" id="qSubDetail">ผู้คุมกฎ: 0/6 • หมอเถื่อน: 0/2 • ทาส: 0/33 (จับมา 20/กำเนิด 13)</div>
-      </div>
-
-      <div class="quota-card" style="--accent: #38bdf8;">
-        <div class="quota-head">
-          <span>4. ฝั่งสืบสวนสอบสวน</span>
-          <strong id="qSpy">0 / 5</strong>
-        </div>
-        <div class="quota-bar"><div id="barSpy" class="quota-fill" style="width:0%"></div></div>
-        <div class="quota-sub" id="qTotalDetail">ยอดรวมผู้ผ่านทั้งหมด: 0 / 100 คน</div>
+      <div class="flex items-center gap-2.5">
+        <button id="backToPlayerBtn" type="button" class="editorial-btn px-4 py-2 bg-[#1a112b] text-amber-200 text-sm">
+          ← กลับหน้าผู้เล่น
+        </button>
+        <button id="adminLogoutBtn" type="button" class="editorial-btn px-4 py-2 bg-rose-950/70 border-rose-500/40 text-rose-200 text-sm">
+          ออกจากระบบ
+        </button>
       </div>
     </div>
 
-    <!-- Add Single / Google Sheets Import Panel -->
-    <div class="admin-panels">
-      <!-- Single Entry Form -->
-      <div class="panel-box">
-        <h3 class="panel-heading">+ เพิ่ม / แก้ไขรายชื่อรายบุคคล</h3>
-        <form id="singleAddForm" class="single-form">
-          <input type="hidden" id="editId" />
-          <div class="form-row">
-            <div class="field">
-              <label>ชื่อตัวละคร (IC Name) *</label>
-              <input type="text" id="fIcName" placeholder="เช่น Julian Vance" required />
-            </div>
-            <div class="field">
-              <label>ชื่อ Discord *</label>
-              <input type="text" id="fDiscord" placeholder="เช่น julian#0001 หรือ @julian" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label>บทบาทหลัก / บทบาทย่อย *</label>
-              <select id="fRole" required>
-                <optgroup label="1. ฝั่งนักศึกษา (42 คน)">
-                  <option value="นักศึกษาชนชั้นสูง (Elite Student)">นักศึกษาชนชั้นสูง (Elite Student)</option>
-                  <option value="นักศึกษาอัจฉริยะ (Prodigy / Talent)">นักศึกษาอัจฉริยะ (Prodigy / Talent)</option>
-                  <option value="นักศึกษาผู้ติดตาม (Attendant)">นักศึกษาผู้ติดตาม (Attendant)</option>
-                </optgroup>
-                <optgroup label="2. ฝั่งบุคลากรเบื้องหน้า (12 คน)">
-                  <option value="อาจารย์ / คณาจารย์ (Professor)">อาจารย์ / คณาจารย์ (Professor)</option>
-                  <option value="แพทย์ประจำห้องพยาบาล (School Doctor)">แพทย์ประจำห้องพยาบาล (School Doctor)</option>
-                  <option value="เจ้าหน้าที่รักษาความปลอดภัย (Security Guard)">เจ้าหน้าที่รักษาความปลอดภัย (Security Guard)</option>
-                </optgroup>
-                <optgroup label="3. ฝั่งเบื้องหลังมืดมน & ใต้ดิน (41 คน)">
-                  <option value="ผู้คุมกฎทาส (Enforcer)">ผู้คุมกฎทาส (Enforcer)</option>
-                  <option value="หมอเถื่อนใต้ดิน (Underground Surgeon)">หมอเถื่อนใต้ดิน (Underground Surgeon)</option>
-                  <option value="เหยื่อลักพาตัว / ทาสจับมา (Captive)">เหยื่อลักพาตัว / ทาสจับมา (Captive)</option>
-                  <option value="ทาสใต้ดินแต่กำเนิด (Born Slave)">ทาสใต้ดินแต่กำเนิด (Born Slave)</option>
-                </optgroup>
-                <optgroup label="4. ฝั่งสืบสวนสอบสวน (5 คน)">
-                  <option value="นักข่าวสืบสวน / สายลับ (Undercover Spy)">นักข่าวสืบสวน / สายลับ (Undercover Spy)</option>
-                </optgroup>
-              </select>
-            </div>
-
-            <div class="field">
-              <label>คณะ / สังกัด (เฉพาะนักศึกษาและอาจารย์)</label>
-              <select id="fFaculty">
-                <option value="-">- ไม่ระบุ / ไม่สังกัดคณะ -</option>
-                <option value="คณะการบริหารและยุทธศาสตร์โลก">คณะการบริหารและยุทธศาสตร์โลก (สีแดง)</option>
-                <option value="คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง">คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง (สีน้ำเงิน)</option>
-                <option value="คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง">คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง (สีเหลือง)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label>สถานะการคัดเลือก *</label>
-              <select id="fStatus">
-                <option value="รอสัม">รอสัมภาษณ์ (ไปสัมภาษณ์มาก่อน)</option>
-                <option value="ผ่านสัม">สัมภาษณ์ผ่านแล้ว (รับจดหมาย/ตั๋ว)</option>
-                <option value="รอตรวจ">รอตรวจสอบเอกสาร</option>
-                <option value="ไม่ผ่าน">ไม่ผ่านการคัดเลือก</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>รหัสประจำตัว / หมายเหตุเพิ่มเติม</label>
-              <input type="text" id="fNote" placeholder="เช่น รหัส S-04 หรือเหตุผลไม่ผ่าน" />
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="primary-btn" id="saveSingleBtn">บันทึกข้อมูล</button>
-            <button type="button" class="ghost-btn hidden" id="cancelEditBtn">ยกเลิกการแก้ไข</button>
-          </div>
-        </form>
+    <!-- Real-Time 100-Population Quota Tracker -->
+    <div class="editorial-card p-5 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h3 class="font-tech text-sm tracking-wider uppercase text-amber-300">
+          โควตาประชากรเกาะเวลโมรา (นับยอดผู้ที่ "ผ่านสัม" เทียบกับโควตาจริง)
+        </h3>
+        <div class="text-sm font-medium">
+          ผ่านสัมแล้วทั้งหมด: <span id="totalPassedCount" class="text-emerald-300 font-bold text-lg">0</span> / 100 คน
+          <span class="text-gray-400 text-xs ml-2">(รายชื่อในระบบทั้งหมด <span id="totalRecordsCount">0</span>)</span>
+        </div>
       </div>
 
-      <!-- Google Sheets Import Box -->
-      <div class="panel-box">
-        <h3 class="panel-heading">นำเข้ารายชื่อจาก Google Sheets (.CSV / .TSV / Copy-Paste)</h3>
-        <p class="panel-hint">
-          รองรับคอลัมน์เรียงตามลำดับ: <code>ชื่อ IC | Discord | บทบาท | คณะ (ถ้ามี) | สถานะ (ผ่านสัม/รอสัม/ไม่ผ่าน/รอตรวจ) | หมายเหตุ</code>
-        </p>
-
-        <div class="file-upload-row">
-          <label class="file-drop-label" for="sheetFileInput">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <span>เลือกไฟล์ .CSV หรือ .TSV จากเครื่อง</span>
-          </label>
-          <input type="file" id="sheetFileInput" accept=".csv,.tsv,.txt" hidden />
-          <button type="button" id="downloadTemplateBtn" class="ghost-btn small">โหลดไฟล์ตัวอย่าง CSV</button>
+      <!-- 4 Main Groups Progress Bars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        <!-- Group 1: Students (42) -->
+        <div class="bg-black/35 border border-purple-500/30 rounded-lg p-3.5">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-purple-200 font-medium">1. นักศึกษา (รวม 3 คณะ)</span>
+            <span id="qStudentText" class="font-tech text-amber-200">0 / 42</span>
+          </div>
+          <div class="h-2 bg-black/60 rounded-full overflow-hidden mb-2">
+            <div id="qStudentBar" class="h-full bg-gradient-to-r from-rose-500 via-blue-500 to-amber-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-1 text-[11px] text-center">
+            <div class="bg-rose-950/60 border border-rose-500/30 rounded py-0.5 text-rose-200">แดง <span id="qFacRed">0</span>/14</div>
+            <div class="bg-blue-950/60 border border-blue-500/30 rounded py-0.5 text-blue-200">น้ำเงิน <span id="qFacBlue">0</span>/14</div>
+            <div class="bg-amber-950/60 border border-amber-500/30 rounded py-0.5 text-amber-200">เหลือง <span id="qFacYellow">0</span>/14</div>
+          </div>
         </div>
 
-        <textarea
-          id="pasteSheetInput"
-          rows="4"
-          placeholder="หรือก๊อปปี้แถวจาก Google Sheets แล้วกด Ctrl+V วางที่นี่โดยตรง..."
-        ></textarea>
+        <!-- Group 2: Front Staff (12) -->
+        <div class="bg-black/35 border border-emerald-500/30 rounded-lg p-3.5">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-emerald-200 font-medium">2. บุคลากรเบื้องหน้า</span>
+            <span id="qStaffText" class="font-tech text-emerald-300">0 / 12</span>
+          </div>
+          <div class="h-2 bg-black/60 rounded-full overflow-hidden mb-2">
+            <div id="qStaffBar" class="h-full bg-gradient-to-r from-purple-500 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="qStaffSub" class="text-[11px] text-gray-300 flex justify-between">
+            <span>อาจารย์ 0/6</span><span>แพทย์ 0/2</span><span>รปภ. 0/4</span>
+          </div>
+        </div>
 
-        <div class="form-actions">
-          <button type="button" id="importPasteBtn" class="primary-btn">นำเข้าข้อมูลที่วาง</button>
-          <button type="button" id="exportCsvBtn" class="ghost-btn">ส่งออกข้อมูลทั้งหมด (.CSV)</button>
+        <!-- Group 3: Substratum (41) -->
+        <div class="bg-black/35 border border-red-900/50 rounded-lg p-3.5">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-rose-300 font-medium">3. Project Substratum</span>
+            <span id="qSubText" class="font-tech text-rose-300">0 / 41</span>
+          </div>
+          <div class="h-2 bg-black/60 rounded-full overflow-hidden mb-2">
+            <div id="qSubBar" class="h-full bg-gradient-to-r from-zinc-600 to-red-700 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="qSubSub" class="text-[11px] text-gray-300 flex justify-between">
+            <span>ผู้คุม 0/6</span><span>หมอเถื่อน 0/2</span><span>ทาส 0/33</span>
+          </div>
+        </div>
+
+        <!-- Group 4: Spy (5) -->
+        <div class="bg-black/35 border border-sky-500/30 rounded-lg p-3.5">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-sky-200 font-medium">4. สืบสวนสอบสวน</span>
+            <span id="qSpyText" class="font-tech text-sky-300">0 / 5</span>
+          </div>
+          <div class="h-2 bg-black/60 rounded-full overflow-hidden mb-2">
+            <div id="qSpyBar" class="h-full bg-gradient-to-r from-blue-800 to-cyan-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="qSpySub" class="text-[11px] text-gray-300">
+            นักข่าวสืบสวน / สายลับ: 0 / 5
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Roster Management Table & Bulk Controls -->
-    <div class="roster-section">
-      <div class="roster-toolbar">
-        <div class="roster-filters">
-          <input type="text" id="adminFilterSearch" placeholder="ค้นหาในตาราง (ชื่อ IC / Discord / บทบาท)..." />
-          <select id="adminFilterStatus">
-            <option value="ALL">ทุกสถานะ</option>
-            <option value="ผ่านสัม">ผ่านสัมภาษณ์แล้ว</option>
-            <option value="รอสัม">รอสัมภาษณ์</option>
-            <option value="รอตรวจ">รอตรวจสอบ</option>
-            <option value="ไม่ผ่าน">ไม่ผ่านสอบ</option>
-          </select>
-        </div>
-
-        <!-- Bulk Actions Bar -->
-        <div class="bulk-actions">
-          <span class="selected-count">เลือกอยู่ <strong id="selectedCount">0</strong> รายการ</span>
-          <select id="bulkStatusSelect">
-            <option value="ผ่านสัม">เปลี่ยนเป็น: ผ่านสัมภาษณ์</option>
-            <option value="รอสัม">เปลี่ยนเป็น: รอสัมภาษณ์</option>
-            <option value="รอตรวจ">เปลี่ยนเป็น: รอตรวจสอบ</option>
-            <option value="ไม่ผ่าน">เปลี่ยนเป็น: ไม่ผ่านสอบ</option>
-          </select>
-          <button type="button" id="applyBulkStatusBtn" class="primary-btn small">อัปเดตที่เลือก</button>
-          <button type="button" id="deleteSelectedBtn" class="danger-btn small">ลบที่เลือก</button>
-        </div>
+    <!-- Action Bar: Add, Import CSV/TSV, Paste Sheets, Sample, Export -->
+    <div class="editorial-card p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openAddRecordBtn" type="button" class="editorial-btn px-3.5 py-2 bg-emerald-900/70 text-emerald-100 text-xs sm:text-sm font-medium">
+          + เพิ่มรายชื่อใหม่
+        </button>
+        <label class="editorial-btn px-3.5 py-2 bg-[#23143d] text-amber-100 text-xs sm:text-sm cursor-pointer">
+          อัปโหลด .CSV / .TSV
+          <input id="csvFileInput" type="file" accept=".csv,.tsv,.txt" class="hidden" />
+        </label>
+        <button id="openPasteModalBtn" type="button" class="editorial-btn px-3.5 py-2 bg-[#23143d] text-amber-100 text-xs sm:text-sm">
+          วางข้อมูลจาก Google Sheets
+        </button>
+        <button id="downloadSampleCsvBtn" type="button" class="editorial-btn px-3.5 py-2 bg-black/40 text-gray-200 text-xs sm:text-sm">
+          ดาวน์โหลดไฟล์ตัวอย่าง (.CSV)
+        </button>
+        <button id="exportCsvBtn" type="button" class="editorial-btn px-3.5 py-2 bg-amber-900/50 text-amber-100 text-xs sm:text-sm">
+          ส่งออกข้อมูลทั้งหมด (.CSV)
+        </button>
       </div>
 
-      <div class="table-responsive">
-        <table class="roster-table">
+      <!-- Admin Table Filter -->
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <input id="adminFilterInput" type="text" placeholder="ค้นหาในตาราง..." class="w-full sm:w-52 px-3 py-1.5 bg-black/50 border border-amber-500/35 rounded text-xs sm:text-sm text-amber-50 focus:outline-none focus:border-amber-300" />
+        <select id="adminStatusFilter" class="px-2.5 py-1.5 bg-black/50 border border-amber-500/35 rounded text-xs sm:text-sm text-amber-50 focus:outline-none">
+          <option value="ALL">ทุกสถานะ</option>
+          <option value="ผ่านสัม">ผ่านสัม</option>
+          <option value="รอสัม">รอสัม</option>
+          <option value="รอตรวจ">รอตรวจ</option>
+          <option value="ไม่ผ่าน">ไม่ผ่าน</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Bulk Action Toolbar -->
+    <div id="bulkActionBar" class="hidden mb-4 p-3 rounded-lg bg-purple-950/80 border border-amber-400/50 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm text-amber-100">
+        เลือกอยู่ <span id="selectedCountBadge" class="font-bold text-amber-300">0</span> รายการ
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="bulkStatusSelect" class="px-3 py-1.5 bg-black/60 border border-amber-500/40 rounded text-xs sm:text-sm text-amber-100">
+          <option value="ผ่านสัม">เปลี่ยนเป็น: ผ่านสัม</option>
+          <option value="รอสัม">เปลี่ยนเป็น: รอสัม</option>
+          <option value="รอตรวจ">เปลี่ยนเป็น: รอตรวจ</option>
+          <option value="ไม่ผ่าน">เปลี่ยนเป็น: ไม่ผ่าน</option>
+        </select>
+        <button id="applyBulkStatusBtn" type="button" class="editorial-btn px-3.5 py-1.5 bg-emerald-800/80 text-emerald-100 text-xs sm:text-sm">
+          อัปเดตสถานะที่เลือก
+        </button>
+        <button id="bulkDeleteBtn" type="button" class="editorial-btn px-3.5 py-1.5 bg-rose-900/80 border-rose-400/50 text-rose-100 text-xs sm:text-sm">
+          ลบรายการที่เลือก
+        </button>
+      </div>
+    </div>
+
+    <!-- Roster Table -->
+    <div class="editorial-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
-            <tr>
-              <th style="width: 36px;"><input type="checkbox" id="selectAllCheckbox" /></th>
-              <th>ชื่อ IC</th>
-              <th>Discord</th>
-              <th>บทบาท</th>
-              <th>คณะ / สังกัด</th>
-              <th>สถานะ (เปลี่ยนทันที)</th>
-              <th>หมายเหตุ / รหัส</th>
-              <th style="width: 135px;">จัดการ</th>
+            <tr class="border-b border-amber-500/30 bg-black/45 text-amber-200/90 font-tech uppercase tracking-wider">
+              <th class="p-3 w-10">
+                <input id="selectAllCheckbox" type="checkbox" class="rounded accent-amber-400 cursor-pointer" />
+              </th>
+              <th class="p-3">ชื่อ IC</th>
+              <th class="p-3">ชื่อ Discord</th>
+              <th class="p-3">ฝ่าย / บทบาท</th>
+              <th class="p-3">คณะ / ประเภท</th>
+              <th class="p-3">สถานะ</th>
+              <th class="p-3">หมายเหตุ (แสดงเฉพาะไม่ผ่าน)</th>
+              <th class="p-3 text-right">จัดการ</th>
             </tr>
           </thead>
-          <tbody id="rosterTableBody">
-            <!-- Rows injected via JS -->
-          </tbody>
+          <tbody id="adminTableBody" class="divide-y divide-white/10"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- Toast Notification -->
-  <div id="toastNotice" class="toast-notice hidden"></div>
+  <!-- ==================== ADD / EDIT RECORD MODAL ==================== -->
+  <div id="recordModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="editorial-card w-full max-w-lg p-6 my-8 relative">
+      <button id="closeRecordModalBtn" type="button" class="absolute top-4 right-4 text-gray-400 hover:text-amber-200">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="recordModalTitle" class="font-serif-display text-xl text-amber-200 mb-4">เพิ่มรายชื่อใหม่</h3>
+      <form id="recordForm" class="space-y-3.5 text-sm">
+        <input type="hidden" id="editRecordId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">ชื่อ IC (IC Name) *</label>
+            <input id="formIcName" type="text" required class="w-full px-3 py-2 bg-black/50 border border-amber-500/40 rounded text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">ชื่อ Discord *</label>
+            <input id="formDiscordName" type="text" required class="w-full px-3 py-2 bg-black/50 border border-amber-500/40 rounded text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+        </div>
 
-  <script src="script.js"></script>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">บทบาท / กลุ่ม *</label>
+            <select id="formRole" class="w-full px-3 py-2 bg-black/60 border border-amber-500/40 rounded text-amber-50 focus:outline-none">
+              <optgroup label="กลุ่มที่ 1: นักศึกษา (42)">
+                <option value="นักศึกษา">นักศึกษา (Student)</option>
+              </optgroup>
+              <optgroup label="กลุ่มที่ 2: บุคลากรเบื้องหน้า (12)">
+                <option value="อาจารย์">อาจารย์ / คณาจารย์ (Professor)</option>
+                <option value="แพทย์ประจำห้องพยาบาล">แพทย์ประจำห้องพยาบาล (School Doctor)</option>
+                <option value="เจ้าหน้าที่รักษาความปลอดภัย">เจ้าหน้าที่รักษาความปลอดภัย (Security Guard)</option>
+              </optgroup>
+              <optgroup label="กลุ่มที่ 3: Project Substratum (41)">
+                <option value="ผู้คุมกฎทาส">ผู้คุมกฎทาส (Enforcer)</option>
+                <option value="หมอเถื่อนใต้ดิน">หมอเถื่อนใต้ดิน (Underground Surgeon)</option>
+                <option value="เหยื่อลักพาตัว">เหยื่อลักพาตัว / ทาสจับมา (Captive)</option>
+                <option value="ทาสใต้ดินแต่กำเนิด">ทาสใต้ดินแต่กำเนิด (Born Slave)</option>
+              </optgroup>
+              <optgroup label="กลุ่มที่ 4: สืบสวนสอบสวน (5)">
+                <option value="สายลับ">นักข่าวสืบสวน / สายลับ (Undercover Spy)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">สถานะการคัดเลือก *</label>
+            <select id="formStatus" class="w-full px-3 py-2 bg-black/60 border border-amber-500/40 rounded text-amber-50 focus:outline-none">
+              <option value="รอตรวจ">รอตรวจ</option>
+              <option value="รอสัม">รอสัม</option>
+              <option value="ผ่านสัม">ผ่านสัม</option>
+              <option value="ไม่ผ่าน">ไม่ผ่าน</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="studentFieldsWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">คณะ (สำหรับนักศึกษา/อาจารย์)</label>
+            <select id="formFaculty" class="w-full px-3 py-2 bg-black/60 border border-amber-500/40 rounded text-amber-50 focus:outline-none">
+              <option value="คณะการบริหารและยุทธศาสตร์โลก">คณะการบริหารและยุทธศาสตร์โลก (แดง)</option>
+              <option value="คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง">คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง (น้ำเงิน)</option>
+              <option value="คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง">คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง (เหลือง)</option>
+            </select>
+          </div>
+          <div id="studentTypeWrap">
+            <label class="block text-xs text-gray-300 mb-1">ประเภทนักศึกษา</label>
+            <select id="formStudentType" class="w-full px-3 py-2 bg-black/60 border border-amber-500/40 rounded text-amber-50 focus:outline-none">
+              <option value="ชนชั้นสูง">ชนชั้นสูง / ภาคปกติ (Elite)</option>
+              <option value="อัจฉริยะ">อัจฉริยะ (Prodigy / Talent)</option>
+              <option value="ผู้ติดตาม">ผู้ติดตาม (Attendant)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-300 mb-1">หมายเหตุทีมงาน (แสดงให้ผู้เล่นเห็นเฉพาะสถานะ "ไม่ผ่าน")</label>
+          <textarea id="formNote" rows="2" class="w-full px-3 py-2 bg-black/50 border border-amber-500/40 rounded text-amber-50 focus:outline-none focus:border-amber-300"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelRecordModalBtn" type="button" class="px-4 py-2 rounded border border-white/20 text-gray-300 hover:bg-white/5">ยกเลิก</button>
+          <button type="submit" class="editorial-btn px-5 py-2 bg-gradient-to-r from-[#4b1d78] to-[#125e43] text-amber-100 font-medium">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GOOGLE SHEETS PASTE MODAL ==================== -->
+  <div id="pasteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="editorial-card w-full max-w-xl p-6 relative">
+      <button id="closePasteModalBtn" type="button" class="absolute top-4 right-4 text-gray-400 hover:text-amber-200">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-serif-display text-lg text-amber-200 mb-2">นำเข้าข้อมูลแบบ Copy &amp; Paste (Google Sheets / Excel)</h3>
+      <p class="text-xs text-gray-300 mb-3 leading-relaxed">
+        วางแถวข้อมูลที่คั่นด้วย Tab หรือจุลภาค (CSV) ตามลำดับคอลัมน์:<br/>
+        <span class="text-amber-300">ชื่อ IC, ชื่อ Discord, บทบาท, คณะ, ประเภทนักศึกษา, สถานะ, หมายเหตุ</span>
+      </p>
+      <textarea id="pasteDataArea" rows="7" placeholder="ตัวอย่าง:&#10;Arthur Pendelton&#9;arthur#01&#9;นักศึกษา&#9;คณะการบริหารและยุทธศาสตร์โลก&#9;ชนชั้นสูง&#9;ผ่านสัม&#9;" class="w-full p-3 bg-black/60 border border-amber-500/40 rounded text-xs text-amber-50 font-mono focus:outline-none focus:border-amber-300"></textarea>
+      <div class="flex justify-end gap-2 mt-4">
+        <button id="cancelPasteBtn" type="button" class="px-4 py-2 rounded border border-white/20 text-gray-300 text-sm">ยกเลิก</button>
+        <button id="confirmPasteBtn" type="button" class="editorial-btn px-5 py-2 bg-emerald-800/80 text-emerald-100 text-sm font-medium">นำเข้าข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LETTER & ENVELOPE PREVIEW MODAL ==================== -->
+  <div id="adminPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="editorial-card w-full max-w-3xl p-5 sm:p-7 my-8 relative">
+      <button id="closeAdminPreviewBtn" type="button" class="absolute top-4 right-4 text-gray-400 hover:text-amber-200 p-1 cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="flex flex-wrap items-center gap-2 mb-4 pr-8">
+        <span class="text-xs font-tech tracking-widest text-amber-300 uppercase">ADMIN PREVIEW — ตัวอย่างซองและเอกสาร</span>
+        <span id="previewRoleBadge" class="px-2.5 py-0.5 rounded-full text-xs border"></span>
+        <span id="previewStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs bg-black/50 border border-white/20 text-gray-200"></span>
+      </div>
+
+      <!-- Role / Faculty / Student Type Switcher inside Preview Modal -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 p-3 rounded-lg bg-black/40 border border-amber-500/25 text-xs">
+        <div>
+          <label class="block text-gray-400 mb-1">ทดลองเปลี่ยนบทบาท</label>
+          <select id="previewSwitchRole" class="w-full px-2.5 py-1.5 bg-black/70 border border-amber-500/35 rounded text-amber-50">
+            <option value="นักศึกษา">นักศึกษา (Student)</option>
+            <option value="อาจารย์">อาจารย์ (Professor)</option>
+            <option value="แพทย์ประจำห้องพยาบาล">แพทย์ห้องพยาบาล (Doctor)</option>
+            <option value="เจ้าหน้าที่รักษาความปลอดภัย">รปภ. (Security Guard)</option>
+            <option value="ผู้คุมกฎทาส">ผู้คุมกฎทาส (Enforcer)</option>
+            <option value="หมอเถื่อนใต้ดิน">หมอเถื่อนใต้ดิน (Surgeon)</option>
+            <option value="เหยื่อลักพาตัว">เหยื่อลักพาตัว (Captive)</option>
+            <option value="ทาสใต้ดินแต่กำเนิด">ทาสใต้ดินแต่กำเนิด (Born Slave)</option>
+            <option value="สายลับ">สายลับ (Undercover Spy)</option>
+          </select>
+        </div>
+        <div id="previewSwitchFacWrap">
+          <label class="block text-gray-400 mb-1">คณะ</label>
+          <select id="previewSwitchFaculty" class="w-full px-2.5 py-1.5 bg-black/70 border border-amber-500/35 rounded text-amber-50">
+            <option value="คณะการบริหารและยุทธศาสตร์โลก">บริหารและยุทธศาสตร์ (แดง)</option>
+            <option value="คณะนวัตกรรมและวิทยาศาสตร์ขั้นสูง">นวัตกรรมและวิทย์ฯ (น้ำเงิน)</option>
+            <option value="คณะศิลปะ วัฒนธรรม และสุนทรียศาสตร์ชั้นสูง">ศิลปะและวัฒนธรรม (เหลือง)</option>
+          </select>
+        </div>
+        <div id="previewSwitchTypeWrap">
+          <label class="block text-gray-400 mb-1">ประเภทนักศึกษา</label>
+          <select id="previewSwitchType" class="w-full px-2.5 py-1.5 bg-black/70 border border-amber-500/35 rounded text-amber-50">
+            <option value="ชนชั้นสูง">ชนชั้นสูง / ภาคปกติ</option>
+            <option value="อัจฉริยะ">อัจฉริยะ (Prodigy)</option>
+            <option value="ผู้ติดตาม">ผู้ติดตาม (Attendant)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Envelope Mini-Preview + Document Content -->
+      <div id="previewEnvelopeMini" class="mb-4 flex justify-center py-4 rounded-lg bg-black/45 border border-white/10"></div>
+      <div id="adminPreviewContent" class="rounded-sm shadow-2xl p-6 sm:p-8 text-[#1c1714] border-2 border-[#cbb999] relative overflow-hidden" style="background-color: #F3ECE0;"></div>
+      <div class="mt-5 flex flex-wrap justify-end gap-2.5">
+        <button id="adminPreviewExportPngBtn" type="button" class="editorial-btn px-5 py-2 bg-gradient-to-r from-[#522082] to-[#105c40] text-amber-100 text-sm font-medium cursor-pointer">
+          บันทึกภาพตัวอย่าง (.PNG)
+        </button>
+        <button id="closeAdminPreviewFooterBtn" type="button" class="px-4 py-2 rounded border border-white/20 text-gray-300 text-sm hover:bg-white/5 cursor-pointer">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-amber-400/50 bg-[#170c2b]/95 text-amber-100 text-sm shadow-2xl"></div>
+
+  <!-- Hidden High-Res Canvas for 1600x2000 PNG Generation -->
+  <canvas id="pngExportCanvas" width="1600" height="2000" class="hidden"></canvas>
+
+  <script src="app.js"></script>
 </body>
 </html>
